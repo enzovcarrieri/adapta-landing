@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import Seta from './Seta.astro';
+import barras from '../assets/kv/barras.png';
+---
+<section aria-labelledby="t-fecho">
+  <div class="fundo"><Picture src={barras} alt="" formats={['avif', 'webp']} widths={[900, 1600, 2560]} sizes="(min-width: 900px) 100vw, 220vw" quality={74} /></div>
+  <div class="caixa">
+    <h2 class="t2" id="t-fecho">Ajudando pessoas e negócios a se adaptarem à Era das IAs desde&nbsp;2023</h2>
+    <div class="acoes">
+      <a class="botao" href="#solucoes">Escolher por onde começar<Seta para="cima" /></a>
+      <a class="link" href="https://adapta.org/planos-adapta-one"><span>Ver planos</span><Seta /></a>
+    </div>
+  </div>
+</section>
+<style>
+  section { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(34rem, 58vw, 56rem); padding-block: clamp(3rem, 5vw, 5rem); overflow: hidden; }
+  .fundo { position: absolute; inset: 0; z-index: -1; }
+  .fundo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+  .fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #000, rgb(0 0 0 / .55) 45%, transparent 75%); }
+  h2 { max-width: 14em; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: clamp(1.75rem, 3vw, 3rem); }
+</style>

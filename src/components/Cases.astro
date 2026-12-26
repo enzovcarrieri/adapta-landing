@@ -1,0 +1,62 @@
+---
+import { Picture } from 'astro:assets';
+import Seta from './Seta.astro';
+import { cases } from '../data/site';
+import { tipo } from '../lib/texto';
+---
+<section class="cases" id="cases" aria-labelledby="t-cases">
+  <div class="caixa">
+    <div class="cab">
+      <h2 class="t2" id="t-cases">O que acontece quando um negócio adota IA de&nbsp;verdade</h2>
+      <a class="link" href="https://adapta.org/cases"><span>Ver todos os cases</span><Seta /></a>
+    </div>
+    <ul>
+      {cases.map((c) => (
+        <li>
+          <h3>
+            <a class="alvo" href={c.url}><span class="valor">{c.valor}</span> <span class="texto">{tipo(c.texto, true)}</span><span class="so-leitor">, assistir ao case {c.nome}</span></a>
+          </h3>
+          <p class="nome" aria-hidden="true">{c.nome}<Seta /></p>
+          <div class="assistir" aria-hidden="true">
+            <Picture src={c.img} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 24vw, 100vw" quality={70} />
+            <span class="play"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 .8v10.4L11 6z" fill="currentColor" /></svg>Assistir</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cases { margin-top: var(--sec); background: var(--papel); color: #000; padding-block: clamp(4rem, 7vw, 7rem) clamp(2rem, 4vw, 4rem); }
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; }
+  .cab h2 { max-width: 15em; }
+  ul { margin-top: clamp(2.5rem, 5vw, 5rem); }
+  li { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--vao); align-items: start; border-top: 1px solid var(--fio-papel); padding-block: var(--vao); }
+  h3 { grid-column: span 6; font-weight: 400; }
+  .alvo { display: block; }
+  .alvo::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .alvo:focus-visible { outline: 0; }
+  .alvo:focus-visible::after { outline: 2px solid; outline-offset: -2px; }
+  .valor { display: block; font-size: clamp(2.5rem, 5.4vw, 6rem); font-weight: 500; line-height: .98; letter-spacing: -.045em; font-stretch: 118%; }
+  .texto { display: block; margin-top: .75rem; max-width: 23rem; font-size: 1.125rem; line-height: 1.35; color: var(--cinza-papel); text-wrap: balance; }
+  .nome { grid-column: span 3; display: flex; align-items: center; gap: .5rem; padding-top: .35rem; font-size: 1.25rem; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; }
+  li:hover .nome :global(.seta) { transform: translate(2px, -2px); }
+  .assistir { position: relative; grid-column: span 3; display: block; width: 100%; overflow: hidden; border-radius: var(--raio); text-align: left; background: #000; }
+  .assistir :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; transition: transform .8s var(--suave); }
+  li:hover .assistir :global(img) { transform: scale(1.035); }
+  .play { position: absolute; left: .625rem; bottom: .625rem; display: flex; align-items: center; gap: .5rem; padding: .4375rem .75rem; background: #fff; color: #000; border-radius: var(--raio); font-size: 1rem; font-weight: 500; line-height: 1.3; }
+
+  @media (max-width: 999px) {
+    li { grid-template-columns: 1fr 1fr; row-gap: 1rem; padding-block: 1.125rem 2rem; }
+    .nome { grid-column: 1; grid-row: 1; padding: 0; }
+    h3 { grid-column: 1; }
+    .assistir { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  @media (max-width: 599px) {
+    li { grid-template-columns: 1fr; }
+    h3, .nome, .assistir { grid-column: 1; grid-row: auto; }
+    .assistir { grid-row: 1; }
+    .valor { font-size: 3.25rem; }
+  }
+</style>

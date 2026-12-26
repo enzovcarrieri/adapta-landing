@@ -1,0 +1,45 @@
+---
+import Icone from '../../assets/logos/one-icon.svg';
+import Marca from '../../assets/logos/one.svg';
+const modelos = ['ONE Smart', 'GPT', 'Claude', 'Gemini', 'Grok'];
+const projetos = ['Estudos', 'Adapta', 'Ideias', 'Projetos'];
+const chats = ['Análise de mercado', 'Comparativo de custos', 'Viabilidade financeira', 'Perfil do comprador'];
+---
+<div class="tela" data-tela="one" aria-hidden="true">
+  <div class="lado">
+    <Marca class="marca" />
+    <span class="rotulo">Projetos</span>
+    {projetos.map((p) => <span>{p}</span>)}
+    <span class="rotulo">Chats</span>
+    {chats.map((p) => <span>{p}</span>)}
+  </div>
+  <div class="centro">
+    <p class="oi">De volta ao&nbsp;trabalho?</p>
+    <div class="campo">
+      <span class="dica">O que vamos fazer hoje?</span>
+      <span class="escolhido"><Icone width="14" height="14" /><b data-nome>ONE Smart</b></span>
+    </div>
+    <div class="lista">
+      <span class="rotulo">Modelos de IA</span>
+      {modelos.map((m, i) => <span class:list={['modelo', { on: i === 0 }]}>{m}</span>)}
+    </div>
+  </div>
+</div>
+<style>
+  .tela { display: grid; grid-template-columns: 12.5rem 1fr; background: #0f0f0e; border: 1px solid rgb(255 255 255 / .1); border-radius: 6px; overflow: hidden; color: #f2f2ef; font-size: .9375rem; line-height: 1.3; box-shadow: 0 2rem 5rem rgb(0 0 0 / .45); }
+  .lado { display: flex; flex-direction: column; gap: .625rem; padding: 1.25rem; white-space: nowrap; }
+  .marca { height: 1.125rem; width: auto; align-self: flex-start; margin-bottom: .75rem; }
+  .rotulo { color: #a9a99d; font-size: .875rem; }
+  .lado .rotulo:not(:nth-child(2)) { margin-top: 1rem; }
+  .centro { background: #1b1b1a; margin: .5rem .5rem .5rem 0; border-radius: 4px; padding: clamp(1.75rem, 3.4vw, 3.5rem) clamp(1rem, 2.4vw, 2.5rem); }
+  .oi { text-align: center; text-wrap: balance; font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-stretch: 116%; letter-spacing: -.02em; }
+  .campo { margin-top: 1.5rem; background: #2d2d2b; border-radius: 6px; padding: 1rem; min-height: 6rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .dica { color: #a9a99d; }
+  .escolhido { align-self: flex-end; display: flex; align-items: center; gap: .5rem; background: #3d3d3a; border-radius: 4px; padding: .375rem .625rem; }
+  b { font-weight: 500; min-width: 4.9rem; }
+  .lista { margin: .5rem 0 0 auto; width: 13rem; max-width: 100%; background: #2d2d2b; border-radius: 6px; padding: .5rem; display: grid; }
+  .lista .rotulo { padding: .375rem .625rem .5rem; }
+  .modelo { padding: .4375rem .625rem; border-radius: 4px; transition: background-color .25s, color .25s; }
+  .modelo.on { background: #14b8a1; color: #00100d; }
+  @media (max-width: 1199px) { .tela { grid-template-columns: 1fr; } .lado { display: none; } .centro { margin: .5rem; } }
+</style>

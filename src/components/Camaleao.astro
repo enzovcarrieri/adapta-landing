@@ -1,0 +1,46 @@
+---
+import dados from '../data/camaleao.json';
+import { olhar, ORBITA, REPOUSO, LADOS } from '../lib/olho';
+
+const dist = (x: number, y: number) => Math.hypot(x - ORBITA.x, y - ORBITA.y);
+const onda = (x: number, y: number) => Math.round((dist(x, y) / 1500) * 620);
+const d = (p: number[][], fecha = false) => 'M' + p.map((q) => q.join(' ')).join('L') + (fecha ? 'Z' : '');
+const olho = olhar(REPOUSO.x, REPOUSO.y);
+---
+<svg class="camaleao" viewBox={`0 0 ${dados.w} ${dados.h}`} aria-hidden="true" focusable="false">
+  <g class="pele">
+    {dados.facets.map((f) => <path d={d(f.p, true)} style={`--t:${Math.round(f.t * 100)}%;--d:${onda(f.c[0], f.c[1])}ms`} />)}
+  </g>
+  <g class="tracos">
+    {dados.lines.map((l) => <path pathLength="1" d={d(l)} style={`--d:${onda(l[0][0], l[0][1])}ms`} />)}
+  </g>
+  <g class="olho">
+    {olho.facetas.map((p, i) => {
+      const anel = Math.floor(i / LADOS), lado = i % LADOS;
+      const luz = 50 + 34 * Math.cos(((lado + 0.5) / LADOS) * Math.PI * 2 + 2) * (anel % 2 ? -1 : 1) + anel * 5;
+      return <path d={p} style={`--t:${Math.round(luz)}%;--d:${anel * 40}ms`} />;
+    })}
+    <path class="pupila" d={olho.pupila} />
+  </g>
+</svg>
+<style>
+  .camaleao { width: 100%; height: auto; overflow: visible; }
+  .pele path, .olho path {
+    fill: color-mix(in oklab, var(--pele-a), var(--pele-b) var(--t));
+    transition: fill .5s linear var(--d);
+    animation: surge .9s linear calc(var(--d) + .5s) backwards;
+  }
+  .tracos path, .olho path {
+    stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .tracos path { fill: none; animation: traco 1.1s cubic-bezier(.6, 0, .2, 1) var(--d) backwards; }
+  .olho path { animation: surge .6s linear .1s backwards; }
+  .olho .pupila { fill: var(--pele-a); }
+  /* com traço que não escala, o pathLength é medido na tela: --s acompanha a ampliação e, no repouso, o tracejado some */
+  @keyframes traco { from { stroke-dasharray: var(--s, 1); stroke-dashoffset: var(--s, 1); opacity: 0; } 1% { opacity: 1; } 99.9% { stroke-dasharray: var(--s, 1); stroke-dashoffset: 0; } to { stroke-dasharray: none; stroke-dashoffset: 0; } }
+  @keyframes surge { from { opacity: 0; } }
+  @media (min-width: 1500px) { .camaleao { --s: 1.4; } }
+  @media (min-width: 2000px) { .camaleao { --s: 1.9; } }
+  @media (max-width: 899px) { .tracos path, .olho path { stroke-width: 1.1; } }
+</style>

@@ -1,0 +1,142 @@
+---
+import Camaleao from './Camaleao.astro';
+import Seta from './Seta.astro';
+import One from '../assets/logos/one.svg';
+import Maestro from '../assets/logos/maestro.svg';
+import Skip from '../assets/logos/skip.svg';
+import Labs from '../assets/logos/labs.svg';
+import { produtos } from '../data/site';
+import { tipo, utm } from '../lib/texto';
+const logos = { one: One, maestro: Maestro, skip: Skip, labs: Labs };
+---
+<section class="hero" id="hero" aria-labelledby="titulo">
+  <div class="caixa texto">
+    <h1 class="t1" id="titulo">Prospere na <br />Era das IAs</h1>
+    <p>{tipo('200 mil clientes, 4 produtos e uma missão: colocar a IA para trabalhar por você e pela sua empresa.', true)}</p>
+  </div>
+  <div class="bicho"><Camaleao /></div>
+  <ul class="produtos">
+    {produtos.map((p) => {
+      const Logo = logos[p.id];
+      return (
+        <li>
+          <a href={utm(p.url, 'hero')} data-produto={p.id}>
+            <Logo class="logo" role="img" aria-label={`Adapta ${p.nome}`} />
+            <span class="curto">{tipo(p.curto)}</span>
+            <Seta />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    --fundo: #767665; --pele-a: #5d5d4f; --pele-b: #96967f;
+    --barra: 8.25rem;
+    position: relative; isolation: isolate; overflow: clip;
+    min-height: max(38rem, 100svh);
+    display: flex; flex-direction: column;
+    padding-top: calc(var(--topo) + clamp(1.25rem, 3.4svh, 3rem));
+    background-color: var(--fundo);
+    transition: background-color .9s linear;
+  }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('/pontos.webp') 0 0 / 1274px; opacity: .26; mask-image: linear-gradient(105deg, transparent 24%, #000 46%); }
+  .hero[data-pele='one'] { --fundo: #0c7c6f; --pele-a: #07544b; --pele-b: #5bd9c3; }
+  .hero[data-pele='maestro'] { --fundo: #a1300b; --pele-a: #6d1f05; --pele-b: #ff8d32; }
+  .hero[data-pele='skip'] { --fundo: #6f1ae5; --pele-a: #4e159d; --pele-b: #a880ff; }
+  .hero[data-pele='labs'] { --fundo: #002fe3; --pele-a: #07195f; --pele-b: #5c7dff; }
+
+  .texto h1 { margin-left: -.045em; }
+  .texto p { text-wrap: balance; margin-top: clamp(1.125rem, 2.4svh, 1.75rem); max-width: 25rem; font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); line-height: 1.38; }
+
+  /* sempre de borda a borda: ancora na barra e, em telas baixas, o corpo é que some atrás dela */
+  .bicho { position: absolute; z-index: -1; left: 0; width: calc(100% - var(--g) * .42); top: max(calc(var(--topo) + 3.75rem), calc(100% - var(--barra) - 42.95vw)); }
+
+  .produtos { margin-top: auto; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--barra); padding-inline: max(0px, calc((100% - var(--max)) / 2)); border-top: 1.5px solid #fff; background: var(--fundo); transition: background-color .9s linear; }
+  .produtos li + li { border-left: 1px solid rgb(255 255 255 / .35); }
+  .produtos a {
+    position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 1.25rem var(--g); outline-offset: -6px;
+  }
+  .produtos a::before { content: ''; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .3s; }
+  .produtos a.ativo::before { opacity: .22; }
+  .produtos a > :global(*) { position: relative; }
+  .logo { height: 1.375rem; width: auto; align-self: flex-start; }
+  .curto { line-height: 1.3; max-width: 17rem; text-wrap: balance; }
+  .produtos :global(.seta) { position: absolute !important; top: 1.5rem; right: var(--g); }
+
+  @media (max-width: 899px) {
+    .hero { min-height: 0; padding-top: calc(var(--topo) + 1.25rem); }
+    .texto p { max-width: 23rem; }
+    .bicho { position: relative; top: auto; left: auto; align-self: flex-end; width: 152%; margin: 1.25rem calc(var(--g) * .55) 0 0; flex: none; }
+    .produtos { grid-template-columns: 1fr 1fr; height: auto; }
+    .produtos li:nth-child(3):nth-child(odd) { border-left: 0; }
+    .produtos li:nth-child(n + 3) { border-top: 1px solid rgb(255 255 255 / .35); }
+    .produtos a { min-height: 7.75rem; padding-block: 1rem; gap: 1.25rem; }
+    .logo { height: 1.125rem; }
+    .curto { font-size: 1rem; }
+    .produtos :global(.seta) { top: 1.125rem; }
+  }
+  @media (max-width: 359px) { .logo { height: .8125rem; } }
+  @media (max-width: 899px) and (min-width: 600px) { .bicho { width: 112%; margin-top: -7.5rem; } }
+</style>
+
+<script>
+  import { olhar, REPOUSO, ORBITA } from '../lib/olho';
+
+  const hero = document.getElementById('hero')!;
+  const itens = [...hero.querySelectorAll<HTMLAnchorElement>('[data-produto]')];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ——— pele: o camaleão assume a cor do produto em foco
+  const vestir = (id?: string) => {
+    if (id) hero.dataset.pele = id;
+    else delete hero.dataset.pele;
+    itens.forEach((a) => a.classList.toggle('ativo', a.dataset.produto === id));
+  };
+  let volta: ReturnType<typeof setTimeout>[] = [];
+  const parar = () => { volta.forEach(clearTimeout); volta = []; };
+  itens.forEach((a) => {
+    const entra = () => { parar(); vestir(a.dataset.produto); };
+    a.addEventListener('pointerenter', entra);
+    a.addEventListener('focus', entra);
+    a.addEventListener('pointerleave', () => { if (document.activeElement !== a) vestir(); });
+    a.addEventListener('blur', () => vestir());
+  });
+  // uma única volta pelas quatro cores ao abrir (menos de 5 s), depois repousa
+  if (!calmo) {
+    const ordem = [...itens.map((a) => a.dataset.produto), undefined];
+    volta = ordem.map((id, i) => setTimeout(() => {
+      vestir(id);
+      const alvo = itens.find((a) => a.dataset.produto === id);
+      if (alvo && !ponteiro) mirar(alvo);
+    }, 2300 + i * 1150));
+  }
+
+  // ——— olho: acompanha o ponteiro
+  const svg = hero.querySelector<SVGSVGElement>('.camaleao')!;
+  const partes = [...svg.querySelectorAll<SVGPathElement>('.olho path')];
+  let ponteiro = false, alvo = { ...REPOUSO }, atual = { ...REPOUSO }, quadro = 0;
+  const passo = () => {
+    atual.x += (alvo.x - atual.x) * 0.14;
+    atual.y += (alvo.y - atual.y) * 0.14;
+    const { facetas, pupila } = olhar(atual.x, atual.y);
+    facetas.forEach((d, i) => partes[i].setAttribute('d', d));
+    partes.at(-1)!.setAttribute('d', pupila);
+    quadro = Math.hypot(alvo.x - atual.x, alvo.y - atual.y) > 0.15 ? requestAnimationFrame(passo) : 0;
+  };
+  const olharPara = (cx: number, cy: number) => {
+    const r = svg.getBoundingClientRect(), k = 1725 / r.width;
+    const dx = (cx - r.left) * k - ORBITA.x, dy = (cy - r.top) * k - ORBITA.y;
+    const m = Math.hypot(dx, dy) || 1, f = Math.min(1, m / 260) * 36;
+    alvo = { x: (dx / m) * f, y: (dy / m) * f };
+    if (!quadro) quadro = requestAnimationFrame(passo);
+  };
+  const mirar = (el: Element) => { const r = el.getBoundingClientRect(); olharPara(r.left + r.width / 2, r.top); };
+  if (!calmo) {
+    hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { ponteiro = true; olharPara(e.clientX, e.clientY); } });
+    hero.addEventListener('pointerleave', () => { ponteiro = false; alvo = { ...REPOUSO }; if (!quadro) quadro = requestAnimationFrame(passo); });
+  }
+</script>

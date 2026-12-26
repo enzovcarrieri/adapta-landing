@@ -1,0 +1,70 @@
+---
+import Logo from '../assets/logos/adapta.svg';
+import Seta from './Seta.astro';
+import { menu, entrar } from '../data/site';
+import { utm } from '../lib/texto';
+---
+<header class="topo" id="topo">
+  <div class="caixa linha">
+    <a class="marca" href="/" aria-label="Adapta, página inicial"><Logo aria-hidden="true" width="108" height="19" /></a>
+    <nav aria-label="Principal" class="nav">
+      <ul>{menu.map((m) => <li><a href={utm(m.url, 'navbar')}>{m.nome}</a></li>)}</ul>
+    </nav>
+    <div class="acoes">
+      <a class="entrar" href={utm(entrar, 'navbar')}>Entrar</a>
+      <a class="comecar" href="#solucoes">Conhecer as soluções</a>
+      <button class="abre" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="caixa linha">
+    <a class="marca" href="/" aria-label="Adapta, página inicial"><Logo aria-hidden="true" width="108" height="19" /></a>
+    <button type="button" class="fecha">Fechar</button>
+  </div>
+  <nav class="caixa" aria-label="Menu">
+    <ul>{menu.map((m) => <li><a href={utm(m.url, 'navbar')}>{m.nome}<Seta /></a></li>)}</ul>
+    <a class="botao" href={utm(entrar, 'navbar')}>Entrar na minha conta <Seta /></a>
+  </nav>
+</dialog>
+
+<style>
+  .topo { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--topo); transition: background-color .3s; }
+  .topo.cheio { background: #000; }
+  .linha { height: var(--topo); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .marca { justify-self: start; display: block; padding-block: .75rem; }
+  .nav ul { display: flex; gap: clamp(1rem, 1.9vw, 2rem); }
+  .nav a, .entrar, .comecar { display: block; padding-block: .625rem; line-height: 1.4; }
+  .nav a, .entrar { background: linear-gradient(currentColor, currentColor) 0 calc(100% - .55rem) / 0 1px no-repeat; transition: background-size .35s var(--suave); }
+  .nav a:hover, .entrar:hover { background-size: 100% 1px; }
+  .acoes { justify-self: end; display: flex; align-items: baseline; gap: clamp(1rem, 1.9vw, 2rem); }
+  .comecar { padding: .5rem .875rem; background: #fff; color: #000; font-weight: 500; border-radius: var(--raio); transition: background-color .25s; }
+  .comecar:hover { background: var(--oliva-300); }
+  .abre { display: none; }
+  .menu { border: 0; padding: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; background: #000; color: #fff; }
+  .menu .linha { grid-template-columns: 1fr auto; }
+  .menu nav { padding-top: 1.5rem; padding-bottom: 2rem; }
+  .menu li a { display: flex; justify-content: space-between; align-items: center; padding-block: .875rem; font-size: 1.875rem; line-height: 1.2; letter-spacing: -.025em; font-stretch: 114%; border-top: 1px solid var(--fio); }
+  .menu .botao { margin-top: 2rem; width: 100%; justify-content: space-between; }
+  .abre, .fecha { line-height: 1.4; padding: .625rem 0 .625rem 1rem; font-weight: 500; }
+  @media (max-width: 1079px) {
+    .linha { grid-template-columns: 1fr auto; }
+    .nav, .comecar { display: none; }
+    .abre { display: block; }
+  }
+</style>
+<script>
+  const topo = document.getElementById('topo')!;
+  const hero = document.getElementById('hero')!;
+  new IntersectionObserver(([e]) => topo.classList.toggle('cheio', !e.isIntersecting), { rootMargin: '-68px 0px 0px' }).observe(hero);
+
+  const menu = document.getElementById('menu') as HTMLDialogElement;
+  document.querySelector('.abre')!.addEventListener('click', () => {
+    menu.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  });
+  menu.addEventListener('close', () => (document.documentElement.style.overflow = ''));
+  menu.querySelector('.fecha')!.addEventListener('click', () => menu.close());
+  matchMedia('(min-width: 1080px)').addEventListener('change', (e) => e.matches && menu.close());
+</script>

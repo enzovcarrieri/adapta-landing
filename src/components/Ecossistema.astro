@@ -1,0 +1,38 @@
+---
+import { Picture } from 'astro:assets';
+import Seta from './Seta.astro';
+import canal from '../assets/eco/canal.jpg';
+import livro from '../assets/eco/livro.jpg';
+import { tipo } from '../lib/texto';
+const partes = [
+  { cls: 'oliva', titulo: 'O canal', texto: 'No YouTube: aulas, bastidores e aplicações reais de IA, toda semana.', cta: 'Conhecer o canal', url: 'https://www.youtube.com/@maxrpeters/videos', img: canal, alt: 'Max Peters, fundador da Adapta, em conversa no canal' },
+  { cls: 'pedra', titulo: 'O livro', texto: 'Inteligência Pragmática, de Max\u00a0Peters. O sistema operacional que deu origem à Adapta.', cta: 'Conhecer o livro', url: 'https://www.amazon.com.br/dp/6550477638', img: livro, alt: 'Capa do livro Inteligência Pragmática, de Max Peters' },
+];
+---
+<section aria-labelledby="t-eco">
+  <h2 class="so-leitor" id="t-eco">Mais que produtos, um ecossistema</h2>
+  {partes.map((p) => (
+    <article class={p.cls}>
+      <div class="cab">
+        <h3 class="t2">{p.titulo}</h3>
+        <a class="link" href={p.url}><span>{p.cta}</span><Seta /></a>
+      </div>
+      <Picture src={p.img} alt={p.alt} formats={['avif', 'webp']} widths={[480, 636, 884].filter((w) => w <= p.img.width)} sizes="(min-width: 900px) 46vw, 92vw" quality={78} />
+      <p>{tipo(p.texto, true)}</p>
+    </article>
+  ))}
+</section>
+<style>
+  section { display: grid; grid-template-columns: 1fr 1fr; }
+  article { padding: clamp(2.5rem, 5vw, 5rem) var(--g) clamp(2rem, 3vw, 3rem); }
+  .oliva { background: var(--oliva-700); }
+  @media (min-width: 900px) {
+    .oliva { padding-left: max(var(--g), calc(100% - var(--max) / 2 + var(--g))); }
+    .pedra { padding-right: max(var(--g), calc(100% - var(--max) / 2 + var(--g))); }
+  }
+  .pedra { background: var(--oliva-300); color: #000; }
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .5rem 2rem; padding-bottom: 1rem; margin-bottom: var(--g); border-bottom: 1px solid currentColor; }
+  article :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--raio); }
+  p { margin-top: 1.25rem; max-width: 27rem; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
+  @media (max-width: 899px) { section { grid-template-columns: 1fr; } }
+</style>

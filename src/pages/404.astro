@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Seta from '../components/Seta.astro';
+import Logo from '../assets/logos/adapta.svg';
+---
+<Base titulo="Página não encontrada" descricao="Este endereço não existe no estudo de nova home da Adapta.">
+  <main id="conteudo" class="caixa">
+    <a class="marca" href="/" aria-label="Página inicial"><Logo aria-hidden="true" width="108" height="19" /></a>
+    <div>
+      <h1 class="t1">Página não <br />encontrada</h1>
+      <a class="botao" href="/">Voltar ao início<Seta /></a>
+    </div>
+  </main>
+</Base>
+<style>
+  main { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: 1.375rem var(--g); background: var(--oliva); max-width: none; }
+  .marca { align-self: flex-start; }
+  .botao { margin-top: clamp(1.75rem, 3vw, 3rem); }
+</style>

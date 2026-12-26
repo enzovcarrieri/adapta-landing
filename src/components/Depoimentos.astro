@@ -1,0 +1,84 @@
+---
+import { Picture } from 'astro:assets';
+import { depoimentos } from '../data/site';
+import { tipo } from '../lib/texto';
+---
+<section class="caixa" aria-labelledby="t-dep">
+  <h2 class="t2" id="t-dep">Recomendada por <br />quem você respeita</h2>
+  <div class="corpo">
+    <div class="nomes" role="tablist" aria-label="Depoimentos" aria-orientation="vertical">
+      {depoimentos.map((d, i) => (
+        <button role="tab" type="button" id={`tab-${d.id}`} aria-controls={`dep-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{d.nome}</button>
+      ))}
+    </div>
+    <div class="falas">
+      {depoimentos.map((d, i) => (
+        <figure role="tabpanel" id={`dep-${d.id}`} aria-labelledby={`tab-${d.id}`} class:list={[{ on: i === 0 }]}>
+          <Picture src={d.img} alt={`Retrato de ${d.nome}`} formats={['avif', 'webp']} widths={[400, 696]} sizes="(min-width: 900px) 32vw, 80vw" quality={78} />
+          <div>
+            <blockquote>“{tipo(d.fala, true)}”</blockquote>
+            <figcaption><strong>{d.nome}</strong>{tipo(d.papel, true)}</figcaption>
+          </div>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--sec); }
+  .corpo { margin-top: clamp(2.5rem, 5vw, 5rem); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--vao); border-top: 1px solid var(--fio); padding-top: var(--vao); }
+  .nomes { grid-column: span 3; display: flex; flex-direction: column; align-items: flex-start; }
+  .nomes button { padding-block: .4375rem; font-size: clamp(1.25rem, 1.6vw, 1.625rem); line-height: 1.25; letter-spacing: -.015em; color: var(--cinza); text-align: left; transition: color .25s; }
+  .nomes button:hover, .nomes button[aria-selected='true'] { color: #fff; }
+  .nomes button[aria-selected='true'] { font-weight: 500; }
+  .falas { grid-column: span 9; display: grid; }
+  figure { grid-area: 1 / 1; display: grid; grid-template-columns: 4fr 5fr; column-gap: clamp(1.5rem, 3vw, 3rem); visibility: hidden; opacity: 0; transition: opacity .45s; }
+  figure.on { visibility: visible; opacity: 1; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); }
+  figure > div { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  blockquote { font-size: clamp(1.375rem, 2.5vw, 2.75rem); line-height: 1.14; letter-spacing: -.025em; text-indent: -.265em; text-wrap: balance; }
+  figcaption { color: var(--cinza); line-height: 1.4; }
+  figcaption strong { display: block; color: #fff; font-weight: 500; }
+
+  @media (max-width: 899px) {
+    .corpo { display: block; border: 0; padding: 0; }
+    .nomes { display: none; }
+    .falas:focus-visible { outline-offset: -2px; }
+    .falas { display: flex; gap: var(--vao); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); scroll-padding-inline: var(--g); scrollbar-width: none; }
+    figure { flex: 0 0 min(82%, 22rem); scroll-snap-align: start; visibility: visible; opacity: 1; display: flex; flex-direction: column; }
+    figure > div { flex: 1; margin-top: -5.5rem; position: relative; }
+    blockquote { font-size: 1.25rem; line-height: 1.28; }
+  }
+</style>
+<script>
+  // no celular os depoimentos viram uma faixa deslizante: sem abas, sem papéis de aba
+  const abas = matchMedia('(min-width: 900px)');
+  const falas = document.querySelector('.falas')!;
+  const papeis = () => {
+    falas.querySelectorAll('figure').forEach((f) => (abas.matches ? f.setAttribute('role', 'tabpanel') : f.removeAttribute('role')));
+    // a faixa rola na horizontal, então precisa receber foco para funcionar no teclado
+    for (const [k, v] of [['tabindex', '0'], ['role', 'group'], ['aria-label', 'Depoimentos']]) abas.matches ? falas.removeAttribute(k) : falas.setAttribute(k, v);
+  };
+  papeis();
+  abas.addEventListener('change', papeis);
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.nomes [role=tab]')];
+  const ativar = (i: number, foco = false) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.classList.toggle('on', on);
+    });
+    if (foco) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => ativar(i));
+    t.addEventListener('keydown', (e) => {
+      const n = tabs.length;
+      const p = { ArrowDown: (i + 1) % n, ArrowRight: (i + 1) % n, ArrowUp: (i - 1 + n) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (p === undefined) return;
+      e.preventDefault();
+      ativar(p, true);
+    });
+  });
+</script>

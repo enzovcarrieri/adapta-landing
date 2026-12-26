@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Hero from '../components/Hero.astro';
+import Clientes from '../components/Clientes.astro';
+import Solucoes from '../components/Solucoes.astro';
+import Cases from '../components/Cases.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Ecossistema from '../components/Ecossistema.astro';
+import Fecho from '../components/Fecho.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base
+  titulo="Adapta, estudo de nova home"
+  descricao="Proposta de redesenho da home da Adapta, feita em Astro para um processo seletivo. Não é o site oficial."
+>
+  <Topo />
+  <main id="conteudo">
+    <Hero />
+    <Clientes />
+    <Solucoes />
+    <Cases />
+    <Depoimentos />
+    <Ecossistema />
+    <Fecho />
+  </main>
+  <Rodape />
+</Base>

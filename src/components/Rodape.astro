@@ -1,0 +1,38 @@
+---
+import Logo from '../assets/logos/adapta.svg';
+import { rodape } from '../data/site';
+import { tipo, utm } from '../lib/texto';
+const link = (u: string) => (/adapta\.org|skip\.it/.test(u) ? utm(u, 'footer') : u);
+---
+<footer class="caixa">
+  <div class="cima">
+    <a class="marca" href="/" aria-label="Adapta, página inicial"><Logo aria-hidden="true" width="148" height="26" /></a>
+    {rodape.map((c) => (
+      <nav aria-label={c.titulo}>
+        <h2>{c.titulo}</h2>
+        <ul>{c.links.map(([n, u]) => <li><a href={link(u)}>{tipo(n, true)}</a></li>)}</ul>
+        {c.titulo === 'Fale conosco' && <p>Atendimento humanizado, todos os dias, das&nbsp;9h&nbsp;às&nbsp;18h.</p>}
+      </nav>
+    ))}
+  </div>
+  <p class="aviso">{tipo('Estudo de redesenho para processo seletivo. Este não é o site oficial da Adapta, que fica em')} <a href="https://adapta.org">adapta.org</a>.</p>
+  <div class="baixo">
+    <p>CNPJ 26.081.999/0001-34</p>
+    <address>Edifício Berrini One, Av. Engenheiro Luís Carlos Berrini, 105, Cidade Monções, São Paulo, SP, 04571-010</address>
+  </div>
+</footer>
+<style>
+  footer { padding-block: clamp(3rem, 5vw, 5rem) var(--g); color: var(--cinza); line-height: 1.35; }
+  .cima { display: grid; grid-template-columns: 4fr repeat(4, 2fr); gap: 2.5rem var(--vao); border-top: 1px solid var(--fio); padding-top: clamp(2rem, 3vw, 3rem); }
+  .marca { color: #fff; justify-self: start; align-self: start; }
+  h2 { font-size: 1.0625rem; font-weight: 400; margin-bottom: .75rem; }
+  li a { display: inline-block; text-wrap: balance; padding-block: .3125rem; color: #fff; }
+  li a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  nav p { margin-top: .75rem; max-width: 14rem; }
+  .aviso { margin-top: clamp(3rem, 6vw, 6rem); max-width: 34rem; color: #fff; font-size: 1.125rem; text-wrap: balance; }
+  .aviso a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .baixo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; margin-top: clamp(2rem, 3vw, 3rem); font-size: .9375rem; }
+  address { font-style: normal; text-wrap: balance; }
+  @media (max-width: 1099px) { .cima { grid-template-columns: repeat(4, 1fr); } .marca { grid-column: 1 / -1; } }
+  @media (max-width: 799px) { .cima { grid-template-columns: 1fr 1fr; } li a { padding-block: .4375rem; } }
+</style>

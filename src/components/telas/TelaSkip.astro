@@ -1,0 +1,35 @@
+---
+const itens = [
+  ['SKU-1042', 'Parafuso sextavado M6', '320', 'Em estoque'],
+  ['SKU-2071', 'Cabo HDMI 2m', '18', 'Baixo'],
+  ['SKU-3310', 'Filtro de ar industrial', '0', 'Ruptura'],
+  ['SKU-4185', 'Óleo lubrificante 5W30', '142', 'Em estoque'],
+  ['SKU-5520', 'Correia dentada', '24', 'Baixo'],
+];
+---
+<div class="tela" data-tela="skip" aria-hidden="true">
+  <p class="frase">Quero criar <b>um sistema de estoque</b> para a <b>equipe de logística</b> com foco em <b>evitar rupturas e controlar perdas</b>.</p>
+  <div class="app">
+    <p class="cab"><span>Inventário</span><span>estoque.skip.app</span></p>
+    {itens.map(([sku, nome, qtd, st], i) => (
+      <div class="item" style={`--i:${i}`}><span class="sku">{sku}</span><span>{nome}</span><span class="qtd">{qtd}</span><span class:list={['st', st === 'Em estoque' ? 'ok' : st === 'Baixo' ? 'baixo' : 'zero']}>{st}</span></div>
+    ))}
+  </div>
+</div>
+<style>
+  .tela { color: #f2f2ef; font-size: .9375rem; line-height: 1.35; display: grid; gap: .75rem; }
+  .frase, .app { background: rgb(13 10 18 / .94); border: 1px solid rgb(255 255 255 / .12); border-radius: 6px; }
+  .frase { padding: 1rem 1.125rem; font-size: 1.0625rem; line-height: 1.45; color: #aaa5b3; }
+  b { font-weight: 500; color: #fff; background: linear-gradient(#8b51ff, #8b51ff) 0 100% / 100% 1px no-repeat; padding-bottom: .1em; }
+  .app { padding-inline: 1.125rem; }
+  .cab { display: flex; justify-content: space-between; padding-block: .75rem; font-weight: 500; }
+  .cab span:last-child { color: #aaa5b3; font-weight: 400; }
+  .item { display: grid; grid-template-columns: 5.25rem 1fr 2.5rem 6rem; gap: .75rem; align-items: center; padding-block: .5rem; border-top: 1px solid rgb(255 255 255 / .1); transition: opacity .4s calc(var(--i) * 140ms), transform .5s var(--suave) calc(var(--i) * 140ms); }
+  .sku, .qtd { font-variant-numeric: tabular-nums; }
+  .sku { color: #aaa5b3; }
+  .qtd { text-align: right; }
+  .st { justify-self: end; font-size: .875rem; padding: .125rem .5rem; border-radius: 4px; white-space: nowrap; }
+  .ok { background: #2d2838; } .baixo { background: #8b51ff; color: #0d0616; } .zero { background: #f2f2ef; color: #0d0a12; }
+  :global(.js) .tela.antes .item { opacity: 0; transform: translateY(.5rem); }
+  @media (max-width: 599px) { .sku { display: none; } .item { grid-template-columns: 1fr 2rem 5.75rem; } .item:last-child { display: none; } }
+</style>

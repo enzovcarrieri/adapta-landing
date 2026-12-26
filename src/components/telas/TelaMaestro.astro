@@ -1,0 +1,43 @@
+---
+import Icone from '../../assets/logos/maestro-icon.svg';
+const etapas = [
+  ['Pesquisa de pauta', 'Téo, 12 fontes lidas', 2],
+  ['Roteiro', 'Rita, escrevendo o bloco 2 de 4', 1],
+  ['Agendar a gravação', 'Bia, depois do roteiro', 0],
+] as const;
+const estados = ['Na fila', 'Em andamento', 'Concluído'];
+---
+<div class="tela" data-tela="maestro" aria-hidden="true">
+  <p class="eu">Um vídeo novo pro YouTube: pesquisa e roteiro</p>
+  <div class="ele">
+    <Icone width="22" height="16" />
+    <div>
+      <p>Fechado. Já dividi o trabalho:</p>
+      <div class="plano">
+        <p class="cab"><span>Plano do vídeo</span><span>3 etapas</span></p>
+        {etapas.map(([nome, quem, e]) => (
+          <div class="etapa" data-estado={e}>
+            <p>{nome}<small>{quem}</small></p>
+            <span class="estado">{estados[e]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .tela { background: rgb(14 11 9 / .94); border: 1px solid rgb(255 255 255 / .12); border-radius: 6px; padding: clamp(1rem, 1.5vw, 1.5rem); color: #f2f2ef; font-size: .9375rem; line-height: 1.35; display: grid; gap: 1.25rem; box-shadow: 0 2rem 5rem rgb(0 0 0 / .5); }
+  .eu { justify-self: end; max-width: 17rem; background: #f2f2ef; color: #0e0b09; padding: .625rem .875rem; border-radius: 6px; }
+  .ele { display: grid; grid-template-columns: 1.375rem 1fr; gap: .75rem; }
+  .ele > :global(svg) { margin-top: .2rem; }
+  .plano { margin-top: .75rem; border: 1px solid rgb(255 255 255 / .12); border-radius: 6px; padding-inline: .875rem; background: #1b1816; }
+  .cab, .etapa { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-block: .75rem; }
+  .cab { font-weight: 500; }
+  .cab span:last-child, small { color: #aaa59f; font-weight: 400; }
+  .etapa { border-top: 1px solid rgb(255 255 255 / .1); }
+  small { display: block; font-size: .875rem; }
+  .estado { white-space: nowrap; font-size: .875rem; padding: .25rem .5rem; border-radius: 4px; background: #33302d; transition: background-color .3s, color .3s; }
+  @media (max-width: 599px) { .ele { grid-template-columns: 1fr; } }
+  [data-estado='1'] .estado { background: #e54d00; color: #140600; }
+  [data-estado='2'] .estado { background: #f2f2ef; color: #0e0b09; }
+</style>

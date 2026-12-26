@@ -1,0 +1,119 @@
+---
+import { Picture } from 'astro:assets';
+import Seta from './Seta.astro';
+import One from '../assets/logos/one.svg';
+import Maestro from '../assets/logos/maestro.svg';
+import Skip from '../assets/logos/skip.svg';
+import Labs from '../assets/logos/labs.svg';
+import TelaOne from './telas/TelaOne.astro';
+import TelaMaestro from './telas/TelaMaestro.astro';
+import TelaSkip from './telas/TelaSkip.astro';
+import kvOne from '../assets/kv/one.png';
+import kvMaestro from '../assets/kv/maestro.png';
+import kvSkip from '../assets/kv/skip.png';
+import imersao from '../assets/eco/imersao.jpg';
+import { tipo, utm } from '../lib/texto';
+
+const blocos = [
+  { id: 'one', Logo: One, nome: 'ONE27', titulo: 'As melhores IAs do mundo em um único lugar', texto: 'Assine o ONE27 e receba acesso também a todos os aclamados cursos da Adapta.', cta: 'Quero todas as IAs', url: 'https://adapta.org/home-one', fundo: kvOne, alt: '', larg: '100vw', Tela: TelaOne },
+  { id: 'maestro', Logo: Maestro, nome: 'Maestro', titulo: 'O funcionário de IA que executa o seu trabalho', texto: 'Une a capacidade do Claude\u00a0Code, a inteligência dos melhores modelos, como o GPT, e conexões com as ferramentas que você já usa.', cta: 'Conhecer o Maestro', url: 'https://maestro.adapta.org/', fundo: kvMaestro, alt: '', larg: '(min-width: 1000px) 120vw, 200vw', Tela: TelaMaestro },
+  { id: 'skip', Logo: Skip, nome: 'Skip', titulo: 'O construtor de softwares mais simples do mundo', texto: 'Substitua softwares travados e planilhas por sistemas criados só com prompts.', cta: 'Quero criar sistemas', url: 'https://skip.it/', fundo: kvSkip, alt: '', larg: '(min-width: 1000px) 70vw, 200vw', Tela: TelaSkip },
+  { id: 'labs', Logo: Labs, nome: 'Labs', titulo: 'A experiência de +10.000 consultorias de IA, aplicada na sua empresa', texto: 'Torne-se uma empresa nativa de IA, com implementação guiada e resultados concretos.', cta: 'Quero resultado com IA', url: 'https://labs.adapta.org/', fundo: imersao, alt: 'Imersão presencial da Adapta: sala cheia de líderes acompanhando a aula', larg: '(min-width: 1000px) 60vw, 180vw', Tela: null },
+];
+---
+<section class="caixa" id="solucoes" aria-labelledby="t-solucoes">
+  <h2 class="t2" id="t-solucoes">Quatro maneiras <br />de trabalhar com IA</h2>
+  <div class="mosaico">
+    {blocos.map(({ id, Logo, nome, titulo, texto, cta, url, fundo, alt, larg, Tela }) => (
+      <article class={`bloco ${id}`}>
+        <div class="fundo"><Picture src={fundo} alt={alt} formats={['avif', 'webp']} widths={[800, 1400, 1928, 2560].filter((w) => w <= fundo.width)} sizes={larg} quality={72} /></div>
+        <div class="dizer">
+          <Logo class="logo" role="img" aria-label={`Adapta ${nome}`} />
+          <h3 class="t3">{tipo(titulo, true)}</h3>
+          <p>{tipo(texto, true)}</p>
+          <a class="botao" href={utm(url, 'features')}>{cta}<Seta /></a>
+        </div>
+        {Tela && <div class="ver"><Tela /></div>}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { padding-top: var(--sec); }
+  .mosaico { margin-top: clamp(2rem, 4vw, 4rem); display: grid; gap: var(--vao); grid-template-columns: repeat(12, 1fr); }
+  .bloco { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--raio); background: #131311; padding: clamp(1.25rem, 2.2vw, 2.25rem); display: flex; }
+  .fundo { position: absolute; inset: 0; z-index: -1; }
+  .fundo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* o preto do KV sobe para o tom do bloco: a borda do tile aparece sem precisar de fio */
+  .one .fundo { mix-blend-mode: lighten; }
+  .dizer { display: flex; flex-direction: column; align-items: flex-start; }
+  .logo { height: 1.5rem; width: auto; }
+  h3 { margin-top: 1.25rem; }
+  .dizer p { margin-top: .875rem; color: #dcdcd6; max-width: 27rem; text-wrap: balance; }
+  .botao { margin-top: 1.5rem; }
+
+  .one { grid-column: 1 / -1; min-height: clamp(32rem, 46vw, 46rem); justify-content: space-between; align-items: stretch; gap: 2rem; }
+  .one .dizer { width: 35%; }
+  .one h3 { margin-top: auto; font-size: clamp(1.75rem, 3.2vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; }
+  .one .ver { width: min(57%, 54rem); align-self: center; margin-right: clamp(0rem, 2.5vw, 3rem); }
+  .one .fundo :global(img) { object-position: 100% 50%; }
+
+  .maestro { grid-column: span 5; grid-row: span 2; flex-direction: column; justify-content: space-between; gap: 3rem; }
+  .maestro .fundo :global(img) { object-position: 74% 50%; }
+  .maestro .fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #150c08 16%, rgb(21 12 8 / .82) 34%, transparent 56%); }
+
+  .skip { grid-column: span 7; flex-direction: column; gap: 2.5rem; }
+  .skip .fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(15 11 24 / .94) 30%, rgb(15 11 24 / .35)); }
+
+  .labs { grid-column: span 7; min-height: clamp(30rem, 38vw, 40rem); }
+  .labs h3 { margin-top: auto; max-width: 34rem; }
+  .labs .fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(2 6 24 / .96) 12%, rgb(2 6 24 / .72) 46%, rgb(2 6 24 / .1) 78%, rgb(2 6 24 / .5)); }
+
+  @media (max-width: 1099px) {
+    .bloco { grid-column: 1 / -1; }
+    .skip .dizer, .maestro .dizer { max-width: 36rem; }
+  }
+  @media (max-width: 799px) {
+    .bloco { flex-direction: column; gap: 2.5rem; }
+    .one { min-height: 0; }
+    .one .dizer, .one .ver { width: 100%; margin: 0; }
+    .one h3, .labs h3 { margin-top: 1.25rem; }
+    .one .fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #000 30%, transparent 80%); }
+    .labs { min-height: 34rem; justify-content: flex-end; }
+  }
+</style>
+
+<script>
+  document.documentElement.classList.add('js');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const estados = ['Na fila', 'Em andamento', 'Concluído'];
+
+  // cada tela roda a sua demonstração uma vez, quando entra em quadro
+  const demos: Record<string, (el: HTMLElement) => Promise<void>> = {
+    async one(el) {
+      const itens = [...el.querySelectorAll('.modelo')], nome = el.querySelector('[data-nome]')!;
+      for (const i of [1, 2, 3, 4, 0]) {
+        await espera(800);
+        itens.forEach((m, j) => m.classList.toggle('on', i === j));
+        nome.textContent = itens[i].textContent;
+      }
+    },
+    async maestro(el) {
+      const e = [...el.querySelectorAll<HTMLElement>('.etapa')];
+      const por = (...v: number[]) => v.forEach((n, i) => { e[i].dataset.estado = String(n); e[i].querySelector('.estado')!.textContent = estados[n]; });
+      for (const v of [[0, 0, 0], [1, 0, 0], [2, 1, 0]]) { por(...v); await espera(950); }
+    },
+    async skip(el) { await espera(150); el.classList.remove('antes'); },
+  };
+  if (!calmo) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      demos[el.dataset.tela!](el);
+    }), { threshold: 0.45 });
+    document.querySelectorAll<HTMLElement>('[data-tela]').forEach((el) => { if (el.dataset.tela === 'skip') el.classList.add('antes'); io.observe(el); });
+  }
+</script>

@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+// só entra quando houver `site` definido em astro.config.mjs: a prévia exige URL absoluta
+const capa = Astro.site && new URL('/capa.jpg', Astro.site).toString();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {/* Estudo para processo seletivo: fora dos buscadores para não competir com adapta.org */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#767665" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).toString()} />}
+    {capa && <meta property="og:image" content={capa} />}
+    {capa && <meta property="og:image:alt" content="Camaleão em malha vetorial ao lado do título Prospere na Era das IAs" />}
+    {capa && <meta name="twitter:card" content="summary_large_image" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/special-gothic-adapta.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="botao pular" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+  </body>
+</html>
