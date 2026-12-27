@@ -32,6 +32,7 @@ const partes = [
   }
   .pedra { background: var(--oliva-300); color: #000; }
   .cab { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .5rem 2rem; padding-bottom: 1rem; margin-bottom: var(--g); border-bottom: 1px solid currentColor; }
+  article :global(picture) { display: block; }
   article :global(img) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--raio); }
   p { margin-top: 1.25rem; max-width: 27rem; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; }
   @media (max-width: 899px) { section { grid-template-columns: 1fr; } }

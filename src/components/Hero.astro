@@ -54,6 +54,8 @@ const logos = { one: One, maestro: Maestro, skip: Skip, labs: Labs };
   /* sempre de borda a borda: ancora na barra e, em telas baixas, o corpo é que some atrás dela */
   .bicho { position: absolute; z-index: -1; left: 0; width: calc(100% - var(--g) * .42); top: max(calc(var(--topo) + 3.75rem), calc(100% - var(--barra) - 42.95vw)); }
 
+  @media (hover: none) { .bicho { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; } }
+
   .produtos { margin-top: auto; flex: none; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--barra); padding-inline: max(0px, calc((100% - var(--max)) / 2)); border-top: 1.5px solid #fff; background: var(--fundo); transition: background-color .9s linear; }
   .produtos li + li { border-left: 1px solid rgb(255 255 255 / .35); }
   .produtos a {
@@ -105,14 +107,34 @@ const logos = { one: One, maestro: Maestro, skip: Skip, labs: Labs };
     a.addEventListener('pointerleave', () => { if (document.activeElement !== a) vestir(); });
     a.addEventListener('blur', () => vestir());
   });
-  // uma única volta pelas quatro cores ao abrir (menos de 5 s), depois repousa
-  if (!calmo) {
+  const vestirEMirar = (id?: string) => {
+    vestir(id);
+    const item = itens.find((a) => a.dataset.produto === id);
+    if (calmo || ponteiro) return;
+    if (item) mirar(item);
+    else repousar();
+  };
+  // uma única volta pelas quatro cores (menos de 5 s), depois repousa
+  const darVolta = (inicio: number) => {
+    parar();
     const ordem = [...itens.map((a) => a.dataset.produto), undefined];
-    volta = ordem.map((id, i) => setTimeout(() => {
-      vestir(id);
-      const alvo = itens.find((a) => a.dataset.produto === id);
-      if (alvo && !ponteiro) mirar(alvo);
-    }, 2300 + i * 1150));
+    volta = ordem.map((id, i) => setTimeout(() => vestirEMirar(id), inicio + i * 1150));
+  };
+  if (!calmo) darVolta(2300);
+
+  // ——— telas de toque: sem mouse, o próprio camaleão troca de pele a cada toque
+  if (matchMedia('(hover: none)').matches) {
+    hero.querySelector('.bicho')!.addEventListener('click', () => {
+      parar();
+      const i = itens.findIndex((a) => a.dataset.produto === hero.dataset.pele);
+      vestirEMirar(itens[i + 1]?.dataset.produto);
+    });
+    // e a volta recomeça quando a pessoa retorna ao topo
+    let saiu = false;
+    if (!calmo) new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { saiu = true; parar(); vestirEMirar(); }
+      else if (saiu && e.intersectionRatio > 0.4) { saiu = false; darVolta(500); }
+    }, { threshold: [0, 0.41] }).observe(hero);
   }
 
   // ——— olho: acompanha o ponteiro
@@ -134,9 +156,10 @@ const logos = { one: One, maestro: Maestro, skip: Skip, labs: Labs };
     alvo = { x: (dx / m) * f, y: (dy / m) * f };
     if (!quadro) quadro = requestAnimationFrame(passo);
   };
+  const repousar = () => { alvo = { ...REPOUSO }; if (!quadro) quadro = requestAnimationFrame(passo); };
   const mirar = (el: Element) => { const r = el.getBoundingClientRect(); olharPara(r.left + r.width / 2, r.top); };
   if (!calmo) {
     hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { ponteiro = true; olharPara(e.clientX, e.clientY); } });
-    hero.addEventListener('pointerleave', () => { ponteiro = false; alvo = { ...REPOUSO }; if (!quadro) quadro = requestAnimationFrame(passo); });
+    hero.addEventListener('pointerleave', () => { ponteiro = false; repousar(); });
   }
 </script>
